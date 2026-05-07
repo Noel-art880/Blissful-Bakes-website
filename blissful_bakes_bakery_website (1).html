@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blissful Bakes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #fff0f5, #ffe4e1);
+      color: #4b2e2e;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff8fab, #ffb3c6);
+      padding: 30px 20px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+    }
+
+    .hero {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .hero img {
+      width: 220px;
+      max-width: 90%;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .hero h2 {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      color: #d63384;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    .menu-section {
+      padding: 50px 20px;
+    }
+
+    .menu-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      color: #c9184a;
+    }
+
+    .minimum-order {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+      color: #6d6875;
+    }
+
+    .menu-table {
+      max-width: 900px;
+      margin: auto;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    th {
+      background: #ff8fab;
+      color: white;
+      padding: 18px;
+      font-size: 1.2rem;
+    }
+
+    td {
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid #f3c4d3;
+      font-size: 1.05rem;
+    }
+
+    tr:hover {
+      background: #fff5f7;
+      transition: 0.3s;
+    }
+
+    .order-btn {
+
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 18px 28px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease, background 0.3s ease;
+      z-index: 1000;
+    }
+
+    .order-btn:hover {
+      transform: scale(1.08);
+      background: #d63384;
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      animation: popupAnim 0.3s ease;
+    }
+
+    @keyframes popupAnim {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .popup-content h3 {
+      color: #d63384;
+      margin-bottom: 15px;
+      font-size: 2rem;
+    }
+
+    .popup-content p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      padding: 16px 24px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      z-index: 999;
+      transition: 0.3s ease;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .gallery {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .gallery h2 {
+      font-size: 2.3rem;
+      margin-bottom: 30px;
+      color: #c9184a;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: 0.3s ease;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.04);
+    }
+
+    .socials {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .socials a {
+      display: inline-block;
+      margin: 10px;
+      padding: 14px 22px;
+      border-radius: 40px;
+      background: white;
+      color: #d63384;
+      text-decoration: none;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      transform: translateY(-3px);
+    }
+
+    body.dark-mode {
+      background: linear-gradient(to bottom right, #1e1e1e, #2b2b2b);
+      color: white;
+    }
+
+    body.dark-mode * {
+      color: white !important;
+    }
+
+    body.dark-mode table,
+    body.dark-mode .popup-content,
+    body.dark-mode .socials a,
+    body.dark-mode .menu-section div,
+    body.dark-mode .gallery-grid img,
+    body.dark-mode input,
+    body.dark-mode .review-card {
+      background: #333 !important;
+      color: white !important;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+      z-index: 2000;
+      font-size: 1rem;
+    }
+
+    .reviews {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .review-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .review-card {
+      background: white;
+      width: 280px;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+      transition: 0.3s ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: #ff8fab;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+      z-index: 2000;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      background: #ffb3c6;
+      color: white;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+
+      th, td {
+        font-size: 0.95rem;
+        padding: 12px;
+      }
+
+      .order-btn {
+        width: calc(100% - 40px);
+        right: 20px;
+        left: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+  <button class="music-btn" onclick="toggleMusic()">🎵 Music</button>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946498f6e8.mp3?filename=maple-forest-by-oak-studios-126573.mp3" type="audio/mpeg">
+  </audio>
+
+  <header>
+    <div style="display:flex; justify-content:center; align-items:center; gap:15px; margin-bottom:10px;">
+      <div style="background:white; color:#ff4d6d; width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.5rem; box-shadow:0 4px 10px rgba(0,0,0,0.2);">🧁</div>
+      <div style="text-align:left;">
+        <h1 style="margin:0;">Blissful Bakes</h1>
+        <p style="font-size:1rem;">Sweetness You Can Feel ✨</p>
+      </div>
+    </div>
+    <h1>🧁 Blissful Bakes 🧁</h1>
+    <p>Freshly baked happiness in every bite!</p>
+    <p style="margin-top:10px; font-size:1rem;">Order for birthdays, parties, events & sweet cravings ✨</p>
+  </header>
+
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?q=80&w=800&auto=format&fit=crop" alt="Muffins">
+    <h2>Delicious Homemade Muffins</h2>
+    <p>
+      Welcome to Blissful Bakes — where soft, fluffy, and tasty muffins are baked with love! 
+      We offer eggless and egg muffins in many exciting flavors for parties, birthdays, events, and cravings.
+    </p>
+  </section>
+
+  <section class="menu-section">
+    <h2 class="menu-title">Our Muffin Menu</h2>
+    <p class="minimum-order">Minimum order of 20 muffins</p>
+
+    <div class="menu-table">
+      <table>
+        <tr>
+          <th>Flavor</th>
+          <th>Without Egg</th>
+          <th>With Egg</th>
+        </tr>
+        <tr onclick="showItemDetails('Chocolate Muffin','Rich chocolate flavor with soft texture. Perfect for chocolate lovers!')" style="cursor:pointer;"><td>Chocolate</td><td>₹25/muffin</td><td>₹30/muffin</td></tr>
+        <tr onclick="showItemDetails('Vanilla Muffin','Classic vanilla flavor with fluffy softness.')" style="cursor:pointer;"><td>Vanilla</td><td>₹25/muffin</td><td>₹30/muffin</td></tr>
+        <tr onclick="showItemDetails('Pineapple Muffin','Sweet tropical pineapple taste in every bite.')" style="cursor:pointer;"><td>Pineapple</td><td>₹25/muffin</td><td>₹30/muffin</td></tr>
+        <tr onclick="showItemDetails('Strawberry Muffin','Fresh strawberry flavor loved by kids and adults.')" style="cursor:pointer;"><td>Strawberry</td><td>₹25/muffin</td><td>₹30/muffin</td></tr>
+        <tr onclick="showItemDetails('Red Velvet Muffin','Soft velvety muffin with rich bakery taste.')" style="cursor:pointer;"><td>Red Velvet</td><td>₹25/muffin</td><td>₹30/muffin</td></tr>
+        <tr onclick="showItemDetails('Mango Muffin','Sweet mango flavor perfect for summer cravings.')" style="cursor:pointer;"><td>Mango</td><td>₹25/muffin</td><td>₹30/muffin</td></tr>
+        <tr onclick="showItemDetails('Double Chocolate Muffin','Extra chocolate inside and outside for ultimate chocolate lovers.')" style="cursor:pointer;"><td>Double Chocolate</td><td>₹25/muffin</td><td>₹30/muffin</td></tr>
+        <tr onclick="showItemDetails('Choco Chips Muffin','Loaded with crunchy chocolate chips.')" style="cursor:pointer;"><td>Choco Chips</td><td>₹25/muffin</td><td>₹30/muffin</td></tr>
+        <tr onclick="showItemDetails('Butter Muffin','Simple buttery goodness with soft texture.')" style="cursor:pointer;"><td>Butter Muffins</td><td>₹25/muffin</td><td>₹30/muffin</td></tr>
+        <tr onclick="showItemDetails('Mixed Dry Fruit Muffin','Filled with crunchy dry fruits and rich flavor.')" style="cursor:pointer;"><td>Mixed Dry Fruit</td><td>₹25/muffin</td><td>₹30/muffin</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2>Our Sweet Creations</h2>
+    <div class="gallery-grid">
+      <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?q=80&w=800&auto=format&fit=crop" alt="Chocolate Muffins">
+      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop" alt="Bakery Muffins">
+      <img src="https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=800&auto=format&fit=crop" alt="Cupcakes">
+      <img src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?q=80&w=800&auto=format&fit=crop" alt="Red Velvet Muffins">
+    </div>
+  </section>
+
+  <section class="menu-section">
+    <h2 class="menu-title">✨ Special Bakery Items ✨</h2>
+    <div class="menu-table">
+      <table>
+        <tr>
+          <th>Special Item</th>
+          <th>Quantity</th>
+          <th>Price</th>
+        </tr>
+        <tr><td>Nankathai</td><td>250g</td><td>₹160</td></tr>
+        <tr><td>Choco Chips Cookies</td><td>250g</td><td>₹180</td></tr>
+        <tr><td>Chocolate Cookies</td><td>250g</td><td>₹180</td></tr>
+        <tr><td>Millet Cookies</td><td>250g</td><td>₹200</td></tr>
+        <tr><td>Honey Cake</td><td>250g</td><td>₹150</td></tr>
+        <tr><td>Banana Choco Chips Walnut Cake</td><td>250g</td><td>₹350</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <h2 class="menu-title">💖 Customer Reviews 💖</h2>
+    <div class="review-grid">
+      <div class="review-card">
+        <h3>⭐⭐⭐⭐⭐</h3>
+        <p>“The muffins were super soft and delicious. Everyone at our party loved them!”</p>
+        <strong>- Aanya</strong>
+      </div>
+      <div class="review-card">
+        <h3>⭐⭐⭐⭐⭐</h3>
+        <p>“Best homemade bakery items I've tried. The walnut cake is amazing!”</p>
+        <strong>- Rohan</strong>
+      </div>
+      <div class="review-card">
+        <h3>⭐⭐⭐⭐⭐</h3>
+        <p>“Fresh, affordable and beautifully packed. Definitely ordering again!”</p>
+        <strong>- Meera</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="socials">
+    <h2 style="margin-bottom:20px; color:#c9184a;">Connect With Blissful Bakes</h2>
+    <a href="https://wa.me/917506762788" target="_blank">💬 WhatsApp Orders</a>
+    <a href="https://instagram.com/vic12436" target="_blank">📸 Follow Us on Instagram</a>
+  </section>
+
+  <button class="order-btn" onclick="openPopup()">📞 Order Now</button>
+
+  <a href="https://wa.me/917506762788" target="_blank" class="whatsapp-btn">💬 WhatsApp Us</a>
+
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>Place Your Order</h3>
+      <p>Call or WhatsApp us at:</p>
+      <p><strong>7506762788</strong></p>
+      <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <section class="menu-section" style="text-align:center;">
+    <h2 class="menu-title">⭐ Customer Favorites ⭐</h2>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; max-width:1000px; margin:auto;">
+      <div style="background:white; padding:20px; border-radius:20px; width:260px; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+        <h3>🍫 Double Chocolate</h3>
+        <p>Rich, soft and extra chocolatey!</p>
+      </div>
+      <div style="background:white; padding:20px; border-radius:20px; width:260px; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+        <h3>🍓 Strawberry Muffins</h3>
+        <p>Sweet fruity flavor loved by everyone.</p>
+      </div>
+      <div style="background:white; padding:20px; border-radius:20px; width:260px; box-shadow:0 6px 15px rgba(0,0,0,0.1);">
+        <h3>🍌 Walnut Cake</h3>
+        <p>Loaded with choco chips and crunchy walnuts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" style="text-align:center;">
+    <h2 class="menu-title">📝 Quick Order Form</h2>
+    <div style="max-width:500px; margin:auto; background:white; padding:30px; border-radius:20px; box-shadow:0 8px 20px rgba(0,0,0,0.12);">
+      <input type="text" placeholder="Your Name" style="width:100%; padding:14px; margin-bottom:15px; border-radius:12px; border:1px solid #ffc2d1; font-size:1rem;">
+      <input type="text" placeholder="Your Order" style="width:100%; padding:14px; margin-bottom:15px; border-radius:12px; border:1px solid #ffc2d1; font-size:1rem;">
+      <button onclick="window.open('https://wa.me/917506762788')" style="background:#ff4d6d; color:white; border:none; padding:14px 25px; border-radius:15px; cursor:pointer; font-size:1rem;">Send Order on WhatsApp</button>
+    </div>
+  </section>
+
+  <div class="popup" id="itemPopup">
+    <div class="popup-content">
+      <h3 id="itemTitle">Item Name</h3>
+      <p id="itemDescription">Item description here.</p>
+      <button class="close-btn" onclick="closeItemPopup()">Close</button>
+    </div>
+  </div>
+
+  <section class="menu-section" style="text-align:center;">
+    <h2 class="menu-title">⭐ Give Your Review ⭐</h2>
+    <div style="max-width:500px; margin:auto; background:white; padding:30px; border-radius:20px; box-shadow:0 8px 20px rgba(0,0,0,0.12);">
+      <input type="text" id="reviewName" placeholder="Your Name" style="width:100%; padding:14px; margin-bottom:15px; border-radius:12px; border:1px solid #ffc2d1; font-size:1rem;">
+      <input type="text" id="reviewText" placeholder="Write your review" style="width:100%; padding:14px; margin-bottom:15px; border-radius:12px; border:1px solid #ffc2d1; font-size:1rem;">
+      <button onclick="submitReview()" style="background:#ff4d6d; color:white; border:none; padding:14px 25px; border-radius:15px; cursor:pointer; font-size:1rem;">Submit Review</button>
+    </div>
+    <div id="userReviews" style="margin-top:30px;"></div>
+  </section>
+
+  <footer>
+    © 2026 Blissful Bakes • Made with ❤️ and lots of muffins
+  </footer>
+
+  <script>
+    function openPopup() {
+      document.getElementById('popup').style.display = 'flex';
+    }
+
+    function closePopup() {
+      document.getElementById('popup').style.display = 'none';
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+    }
+
+    let musicPlaying = false;
+    const music = document.getElementById('bgMusic');
+
+    function toggleMusic() {
+      if (musicPlaying) {
+        music.pause();
+      } else {
+        music.play();
+      }
+      musicPlaying = !musicPlaying;
+    }
+
+    function showItemDetails(title, description) {
+      document.getElementById('itemTitle').innerText = title;
+      document.getElementById('itemDescription').innerText = description;
+      document.getElementById('itemPopup').style.display = 'flex';
+    }
+
+    function closeItemPopup() {
+      document.getElementById('itemPopup').style.display = 'none';
+    }
+
+    function submitReview() {
+      const name = document.getElementById('reviewName').value;
+      const review = document.getElementById('reviewText').value;
+
+      if(name && review) {
+        const reviewContainer = document.getElementById('userReviews');
+        const newReview = document.createElement('div');
+        newReview.className = 'review-card';
+        newReview.style.margin = '20px auto';
+        newReview.innerHTML = `<h3>⭐⭐⭐⭐⭐</h3><p>"${review}"</p><strong>- ${name}</strong>`;
+        reviewContainer.appendChild(newReview);
+
+        document.getElementById('reviewName').value = '';
+        document.getElementById('reviewText').value = '';
+      }
+    }
+
+    window.onclick = function(event) {
+      const popup = document.getElementById('popup');
+      if (event.target === popup) {
+        popup.style.display = 'none';
+      }
+    }
+  </script>
+
+</body>
+</html>
